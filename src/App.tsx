@@ -44,8 +44,11 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { err: Error 
 }
 
 export default function App() {
+  const defaultApiBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
   const [page, setPage] = useState<PageId>("investigate");
-  const [baseUrl, setBaseUrl] = useState(() => localStorage.getItem("repointel_base_url") ?? "");
+  const [baseUrl, setBaseUrl] = useState(
+    () => localStorage.getItem("repointel_base_url") || defaultApiBaseUrl,
+  );
   const [apiKey, setApiKey] = useState(() => localStorage.getItem("repointel_api_key") ?? "");
   const [paletteOpen, setPaletteOpen] = useState(false);
 

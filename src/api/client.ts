@@ -43,8 +43,13 @@ export class RepoIntelClient {
   baseUrl: string;
   apiKey: string;
 
-  constructor(baseUrl = "", apiKey = "") {
-    this.baseUrl = baseUrl.replace(/\/+$/, "");
+  constructor(
+    baseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "",
+    apiKey = "",
+  ) {
+    const resolved =
+      baseUrl.trim() || ((import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "");
+    this.baseUrl = resolved.replace(/\/+$/, "");
     this.apiKey = apiKey.trim();
   }
 
